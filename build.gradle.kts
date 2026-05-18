@@ -1,5 +1,6 @@
 plugins {
     kotlin("jvm") version "2.1.0"
+    application
     id("org.jlleitschuh.gradle.ktlint") version "12.1.2"
 }
 
@@ -20,7 +21,15 @@ dependencies {
     testImplementation("io.kotest", "kotest-runner-junit5", "5.9.1")
 }
 
+application {
+    mainClass.set("racingcar.ApplicationKt")
+}
+
 tasks {
+    named<JavaExec>("run") {
+        standardInput = System.`in`
+    }
+
     test {
         useJUnitPlatform()
     }
