@@ -16,6 +16,11 @@ dependencies {
     testImplementation("io.kotest", "kotest-runner-junit5", "5.2.3")
 }
 
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
 tasks {
     compileKotlin {
         kotlinOptions.jvmTarget = "11"
